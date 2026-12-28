@@ -1,0 +1,24 @@
+[workspace]
+members = ["transport"]
+resolver = "3"
+
+[workspace.dependencies]
+wit-bindgen = "0.62"
+
+[package]
+name = "wassel-sdk-p3"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+sql = ["dep:wit-bindgen"]
+
+[dependencies]
+http = "1"
+http-body-util = "0.1"
+wasip3 = { version = "=0.9.0", features = ["http-compat"] }
+wit-bindgen = { workspace = true, optional = true }
+
+[profile.release]
+lto = true
+strip = "debuginfo"
