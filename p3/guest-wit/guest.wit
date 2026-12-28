@@ -10,6 +10,7 @@ interface application {
     handle: func(method: string, path: string, body: string) -> response;
 }
 
-world transport {
-    import application;
+world guest {
+    import wassel:database/sql@0.1.0;
+    export application;
 }

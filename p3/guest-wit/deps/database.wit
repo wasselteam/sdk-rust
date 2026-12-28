@@ -5,7 +5,3 @@ interface sql {
     /// NULL is distinct from an empty string.
     query: func(statement: string, params: list<string>) -> result<list<list<option<string>>>, string>;
 }
-
-world client {
-    import sql;
-}

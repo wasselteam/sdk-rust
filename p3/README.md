@@ -23,23 +23,27 @@ rows contain nullable strings in column order.
 
 ## Transport for other languages
 
-The `wassel-transport` component imports `wassel:guest/application@0.1.0`
-as defined in [transport.wit](transport/wit/transport.wit). It passes the
+Generate bindings for the `guest` world from the [guest-wit](guest-wit)
+directory, including its `deps` subdirectory. Build your application as a
+WebAssembly component exporting `wassel:guest/application@0.1.0`.
+The `wassel-transport` component imports that interface. It passes the
 method, path without query, and UTF-8 body (up to 1 MiB) to the application.
 The application returns a status, content type and UTF-8 body. Only the
 transport handles the async WASI HTTP streams. The application can have its
 own host imports, including SQL.
 
-From `p3`, with `wasm-tools` 1.264.0 and the Rust `wasm32-unknown-unknown`
-target installed:
+With Rust, Bash, `flock`, and `wasm-tools` 1.264.0 on `PATH`, run:
 
 ```sh
-cargo build --locked --release --target wasm32-unknown-unknown -p wassel-transport
-wasm-tools component new target/wasm32-unknown-unknown/release/wassel_transport.wasm -o transport.wasm
-wasm-tools compose transport.wasm -d application.wasm -o service.wasm
-wasm-tools validate --features all service.wasm
+rustup target add wasm32-unknown-unknown
+path/to/sdk-rust/p3/link.sh application.wasm service.wasm
 wasm-tools component wit service.wasm
 ```
+
+The script builds the transport, composes it with the supplied component,
+and validates the result before replacing the output. It accepts paths
+relative to the caller's working directory. Parallel invocations can share
+the default `p3/target` directory or an explicit `CARGO_TARGET_DIR`.
 
 The final component exports `wasi:http/handler@0.3.0`. The host must drive
 the component's async tasks while reading its response body.

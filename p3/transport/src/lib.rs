@@ -1,7 +1,12 @@
 use wassel_sdk_p3::http::{Response, StatusCode, header};
 use wassel_sdk_p3::{Request, read_text};
 
-wit_bindgen::generate!({ world: "transport" });
+wit_bindgen::generate!({
+    path: "../guest-wit",
+    inline: "package wassel:transport; world transport { import wassel:guest/application@0.1.0; }",
+    world: "transport",
+    generate_all,
+});
 wassel_sdk_p3::export!(serve);
 
 async fn serve(request: Request) -> Response<String> {

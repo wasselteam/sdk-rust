@@ -70,7 +70,12 @@ fn error_response(status: http::StatusCode) -> http::Response<String> {
 
 #[cfg(feature = "sql")]
 mod bindings {
-    wit_bindgen::generate!({ world: "client" });
+    wit_bindgen::generate!({
+        path: "guest-wit",
+        inline: "package wassel:client; world client { import wassel:database/sql@0.1.0; }",
+        world: "client",
+        generate_all,
+    });
 }
 
 /// Host SQL interface. Bind text parameters positionally; NULL columns are `None`.
