@@ -1,0 +1,15 @@
+package wassel:guest@0.1.0;
+
+/// Private link between a language binding and the WASI 0.3 transport.
+interface application {
+    record response {
+        status: u16,
+        content-type: string,
+        body: string,
+    }
+    handle: func(method: string, path: string, body: string) -> response;
+}
+
+world transport {
+    import application;
+}
